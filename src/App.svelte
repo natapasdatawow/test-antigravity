@@ -1,52 +1,65 @@
 <script lang="ts">
-  import svelteLogo from './assets/svelte.svg'
-  import viteLogo from '/vite.svg'
-  import Counter from './lib/Counter.svelte'
-  import LoginButton from './components/LoginButton.svelte'
+  import LoginButton from './components/LoginButton.svelte';
+  import TransactionForm from './components/TransactionForm.svelte';
+  import { isAuthenticated } from './stores/auth.store';
 </script>
 
-<main>
-  <div class="card">
-    <LoginButton />
-  </div>
-
-  <div>
-    <a href="https://vite.dev" target="_blank" rel="noreferrer">
-      <img src={viteLogo} class="logo" alt="Vite Logo" />
-    </a>
-    <a href="https://svelte.dev" target="_blank" rel="noreferrer">
-      <img src={svelteLogo} class="logo svelte" alt="Svelte Logo" />
-    </a>
-  </div>
-  <h1>Vite + Svelte</h1>
-
-  <div class="card">
-    <Counter />
-  </div>
-
-  <p>
-    Check out <a href="https://github.com/sveltejs/kit#readme" target="_blank" rel="noreferrer">SvelteKit</a>, the official Svelte app framework powered by Vite!
-  </p>
-
-  <p class="read-the-docs">
-    Click on the Vite and Svelte logos to learn more
-  </p>
+<main class="container">
+  {#if $isAuthenticated}
+    <div class="app-content">
+      <TransactionForm />
+      <!-- We will add logout button here for now for testing purposes within the form or a header -->
+      <div class="auth-controls">
+         <LoginButton /> 
+      </div>
+    </div>
+  {:else}
+    <div class="login-screen">
+      <h1>Money Tracker</h1>
+      <p class="subtitle">Offline-First PWA synced with Google Sheets</p>
+      <LoginButton />
+    </div>
+  {/if}
 </main>
 
 <style>
-  .logo {
-    height: 6em;
-    padding: 1.5em;
-    will-change: filter;
-    transition: filter 300ms;
+  :global(body) {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
   }
-  .logo:hover {
-    filter: drop-shadow(0 0 2em #646cffaa);
+
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    text-align: center;
   }
-  .logo.svelte:hover {
-    filter: drop-shadow(0 0 2em #ff3e00aa);
+
+  .login-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
   }
-  .read-the-docs {
-    color: #888;
+
+  h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .subtitle {
+    color: #666;
+    margin-bottom: 2rem;
+  }
+
+  .app-content {
+    text-align: left;
+  }
+  
+  .auth-controls {
+    margin-top: 2rem;
+    border-top: 1px solid #eee;
+    padding-top: 1rem;
   }
 </style>

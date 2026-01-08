@@ -90,4 +90,32 @@ Test Files  1 passed (1)
 ```
 
 **Next Step:**
-Phase 2, Step 1 - Implement Auth Service (Google OAuth).
+
+### ✅ Phase 2 Step 1: Auth Service (Completed - 2026-01-08)
+
+**What was accomplished:**
+
+- ✅ Implemented `AuthService` using Google Identity Services (token model).
+- ✅ Created `AuthStore` to manage authentication state reactively.
+- ✅ Created `LoginButton` component for user authentication.
+- ✅ Integrated Auth check in `App.svelte` to conditionally render the main app or login screen.
+- ✅ Added `TransactionForm` placeholder for the next step.
+- ✅ Verified integration with component tests in `src/App.test.ts`.
+
+**Key Features:**
+
+- **Reactive Auth State:** UI updates automatically when user logs in/out.
+- **Token Management:** Handling of Google Access Token for future API calls.
+- **Conditional Rendering:** Clean separation between Public (Login) and Private (App) views.
+
+**Test Results:**
+
+```
+✓ src/services/auth.service.test.ts (3 tests)
+✓ src/App.test.ts (2 tests)
+  ✓ App > shows login screen when not authenticated
+  ✓ App > shows transaction form when authenticated
+```
+
+**Next Step:**
+Phase 2, Step 2 - Implement Sheet Service (Google Sheets API Integration).

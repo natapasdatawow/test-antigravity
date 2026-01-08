@@ -12,12 +12,13 @@ We are building a **Money Tracker Progressive Web App (PWA)** that functions pri
 
 ## 2. Tech Stack & Tooling
 
-- **Bundler:** [Bun](https://bun.sh)
+- **Package Manager:** Yarn (Use `yarn` for running commands and managing dependencies)
 - **Framework:** [Svelte](https://svelte.dev) (Latest version, utilizing Svelte 5 runes if stable, otherwise Svelte 4)
 - **Language:** TypeScript (Strict mode)
 - **State Management:** Svelte Stores / Runes
 - **Local Database:** IndexedDB (via a lightweight wrapper like `idb`)
 - **Testing:** Vitest (Unit Testing), Testing Library (Component Testing)
+  - Run tests with: `CI=true yarn test` (prevents watch mode)
 - **Build Tool:** Vite
 - **PWA:** Vite PWA Plugin or SvelteKit Adapter Static with Service Workers
 
